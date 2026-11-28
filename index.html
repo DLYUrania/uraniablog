@@ -1,93 +1,60 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | Urania's Digital Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
-<body>
-
-  <!-- Header -->
-  <header>
-    <h1>Urania's Digital Portfolio</h1>
-
-    <p class="subtitle">
-      Digital Practice | University of Leeds
-    </p>
-
-    <!-- Navigation -->
-    <nav>
-      <a href="index.html" class="active">Home</a>
+<body class="portfolio-home">
+  <header class="home-header">
+    <a class="home-brand" href="index.html">✳ Urania<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html" class="active" aria-current="page">Home</a>
       <a href="about.html">About Me</a>
       <a href="reflections.html">Weekly Reflections</a>
     </nav>
   </header>
-
-  <!-- Main Content -->
   <main>
-
-    <!-- Welcome Section -->
-    <section>
-      <h2>Welcome</h2>
-
-      <p>
-        Welcome to my digital portfolio!
-        This website documents my exploration
-        of digital technologies, creative practices,
-        and critical reflections throughout the
-        Digital Practice module.
-      </p>
-
-      <p>
-        Here, I record my experiences with
-        digital tools, reflect on workshop activities,
-        and connect practical experiments with
-        ideas from lectures and readings.
-      </p>
-    </section>
-
-    <!-- Explore Section -->
-    <section>
-      <h2>Explore</h2>
-
-      <div class="reflection-card">
-        <h3>About Me</h3>
-
-        <p>
-          A little about the person behind
-          this portfolio.
-        </p>
-
-        <a href="about.html">
-          Learn more →
-        </a>
+    <section class="home-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Digital Practice · University of Leeds · 2026</p>
+        <h1>Exploring the<br>digital <em>world.</em></h1>
+        <p>A journal of curiosity, creativity and critical thinking.</p>
+        <a class="home-button" href="reflections.html">Explore my reflections →</a>
       </div>
-
-      <div class="reflection-card">
-        <h3>Weekly Reflections</h3>
-
-        <p>
-          A collection of experiments,
-          discoveries, and reflections
-          throughout the semester.
-        </p>
-
-        <a href="reflections.html">
-          Explore posts →
-        </a>
+      <svg class="hero-orbit" viewBox="0 0 300 300" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="currentColor" stroke-width="1.1">
+          <circle cx="150" cy="150" r="113"/>
+          <ellipse cx="150" cy="150" rx="47" ry="113" transform="rotate(35 150 150)"/>
+          <ellipse cx="150" cy="150" rx="47" ry="113" transform="rotate(-35 150 150)"/>
+          <ellipse cx="150" cy="150" rx="113" ry="38" transform="rotate(-20 150 150)"/>
+          <circle cx="150" cy="150" r="132" stroke-dasharray="2 8"/>
+        </g>
+        <g fill="currentColor"><circle cx="150" cy="150" r="7"/><circle cx="85" cy="58" r="5"/><circle cx="250" cy="200" r="5"/><path d="M245 30l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/></g>
+      </svg>
+    </section>
+    <section class="home-intro">
+      <div><p class="eyebrow">01 / Introduction</p><h2>Welcome to my<br>digital portfolio.</h2></div>
+      <div><p>This website documents my exploration of digital technologies, creative practices, and critical reflections throughout the Digital Practice module.</p><p>Here, I record my experiences with digital tools, reflect on workshop activities, and connect practical experiments with ideas from lectures and readings.</p></div>
+    </section>
+    <section class="home-explore">
+      <p class="eyebrow">02 / Explore</p>
+      <h2>Get to know my work.</h2>
+      <div class="home-grid">
+        <a class="home-tile" href="about.html"><span class="eyebrow">01 / The person</span><h3>About Me</h3><p>A little about the person behind this portfolio.</p><span class="tile-arrow">Learn more ↗</span></a>
+        <a class="home-tile" href="reflections.html"><span class="eyebrow">02 / The process</span><h3>Weekly Reflections</h3><p>A collection of experiments, discoveries, and reflections throughout the semester.</p><span class="tile-arrow">Explore posts ↗</span></a>
       </div>
     </section>
-
+    <section class="home-topics">
+      <p class="eyebrow">03 / Areas of exploration</p><h2>Learning by doing.</h2>
+      <div class="topic-grid">
+        <a href="reflections.html"><span>01 · Create</span><h3>Web Design</h3><p>Building and shaping digital spaces.</p></a>
+        <a href="reflections.html"><span>02 · Question</span><h3>Data &amp; Power</h3><p>Exploring data and its social implications.</p></a>
+        <a href="reflections.html"><span>03 · Experiment</span><h3>Digital Making</h3><p>Learning through hands-on practice.</p></a>
+      </div>
+    </section>
   </main>
-
-  <!-- Footer -->
-  <footer>
-    <p>© 2026 Urania</p>
-  </footer>
-
+  <footer><p>© 2026 Urania · Designed, coded and occasionally debugged.</p></footer>
 </body>
 </html>

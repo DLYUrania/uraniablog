@@ -175,3 +175,48 @@ main a:hover {
     padding: 18px;
   }
 }
+/* Redesigned homepage only */
+.portfolio-home { font-family: Arial, Helvetica, sans-serif; color: #304a3a; }
+.portfolio-home .home-header { max-width: 1120px; margin: auto; padding: 24px 28px; background: transparent; display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: left; }
+.portfolio-home .home-brand { font: bold 28px Georgia, serif; color: #405b4b; text-decoration: none; }
+.portfolio-home .home-brand span { color: #82967d; }
+.portfolio-home nav { margin: 0; gap: 24px; }
+.portfolio-home main { max-width: 1120px; margin: 0 auto 60px; padding: 0 28px; }
+.portfolio-home h1, .portfolio-home h2, .portfolio-home h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; color: #304a3a; }
+.portfolio-home h2 { border: 0; padding: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.2; margin: 12px 0 24px; }
+.portfolio-home .eyebrow { font: 600 11px/1.6 Arial, sans-serif; text-transform: uppercase; letter-spacing: 2px; color: #526b56; }
+.portfolio-home .home-hero { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 20px; background: linear-gradient(120deg,#e8ede6,#cbd9c6); border-radius: 12px; padding: clamp(28px,6vw,75px); overflow: hidden; }
+.portfolio-home .home-hero h1 { font-size: clamp(46px,7vw,88px); line-height: 1.04; letter-spacing: -2px; margin: 24px 0; }
+.portfolio-home .hero-copy > p:not(.eyebrow) { max-width: 390px; }
+.portfolio-home .hero-orbit { width: 100%; max-width: 340px; justify-self: center; color: #627e63; }
+.portfolio-home .home-button { display: inline-block; background: #405b4b; color: white; padding: 12px 22px; border-radius: 5px; text-decoration: none; margin-top: 15px; transition: background .2s; }
+.portfolio-home .home-button:hover { background: #304a3a; }
+.portfolio-home .home-intro { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; padding: 30px 0; border-bottom: 1px solid #cbd5c8; }
+.portfolio-home .home-intro p:not(.eyebrow) { color: #4d5b50; }
+.portfolio-home .home-grid, .portfolio-home .topic-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.portfolio-home .home-tile, .portfolio-home .topic-grid a { display: flex; flex-direction: column; text-decoration: none; border-radius: 8px; padding: 28px; background: #e8ede6; transition: transform .2s, box-shadow .2s; }
+.portfolio-home .home-tile:nth-child(2) { background: #d9e3d5; }
+.portfolio-home .home-tile h3 { font-size: 30px; margin: 18px 0 4px; line-height: 1.2; }
+.portfolio-home .home-tile p { color: #4d5b50; margin-bottom: 24px; }
+.portfolio-home .tile-arrow { margin-top: auto; font-size: 14px; font-weight: bold; }
+.portfolio-home .home-tile:hover, .portfolio-home .topic-grid a:hover { transform: translateY(-4px); box-shadow: 0 8px 20px #405b4b18; }
+.portfolio-home .topic-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.portfolio-home .topic-grid a { background: #e1e8dc; padding: 24px; }
+.portfolio-home .topic-grid a:nth-child(2) { background: #eee8db; }
+.portfolio-home .topic-grid a:nth-child(3) { background: #d4dfd1; }
+.portfolio-home .topic-grid span { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+.portfolio-home .topic-grid h3 { font-size: 24px; margin: 15px 0 0; }
+.portfolio-home .topic-grid p { font-size: 14px; }
+.portfolio-home a:focus-visible { outline: 2px solid #405b4b; outline-offset: 5px; }
+@media (max-width: 700px) {
+  .portfolio-home .home-header { flex-direction: column; padding: 20px 16px; }
+  .portfolio-home nav { gap: 15px; }
+  .portfolio-home main { padding: 0 16px; }
+  .portfolio-home .home-hero, .portfolio-home .home-intro, .portfolio-home .home-grid, .portfolio-home .topic-grid { grid-template-columns: 1fr; gap: 16px; }
+  .portfolio-home .hero-orbit { max-width: 190px; }
+  .portfolio-home .home-intro { padding: 10px 0 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-home a { transition: none; }
+  .portfolio-home .home-tile:hover, .portfolio-home .topic-grid a:hover { transform: none; }
+}
