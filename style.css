@@ -220,3 +220,45 @@ main a:hover {
   .portfolio-home a { transition: none; }
   .portfolio-home .home-tile:hover, .portfolio-home .topic-grid a:hover { transform: none; }
 }
+
+
+/* Shared editorial styling, including existing weekly article headers */
+body { color: #304a3a; }
+body:not(.portfolio-home) > header { background: linear-gradient(125deg,#e8ede6,#d4dfd1); border-bottom: 1px solid #cbd5c8; padding: 36px 24px; }
+body:not(.portfolio-home) > header h1 { font-weight: normal; letter-spacing: -1px; line-height: 1.2; }
+nav a { padding: 4px 0; }
+nav a.active { font-weight: bold; }
+a:focus-visible { outline: 2px solid #405b4b; outline-offset: 5px; }
+main img { max-width: 100%; height: auto; }
+footer { border-top: 1px solid #cbd5c8; padding: 28px 20px; }
+body:not(.portfolio-home) > header.site-header { max-width: 1120px; margin: auto; padding: 24px 28px; background: transparent; border: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: left; }
+.site-brand { font: bold 28px Georgia, serif; color: #405b4b; text-decoration: none; }
+.site-brand span { color: #82967d; }
+.site-header nav { margin: 0; gap: 24px; }
+.portfolio-inner { font-family: Arial, Helvetica, sans-serif; }
+.portfolio-inner main { max-width: 1120px; margin: 0 auto 60px; padding: 0 28px; }
+.portfolio-inner h1,.portfolio-inner h2,.portfolio-inner h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; }
+.portfolio-inner .page-intro { background: linear-gradient(120deg,#e8ede6,#cbd9c6); padding: clamp(28px,6vw,70px); border-radius: 12px; }
+.page-intro h1 { font-size: clamp(38px,6vw,70px); line-height: 1.1; letter-spacing: -1.5px; margin: 16px 0 24px; }
+.page-intro p:not(.eyebrow) { max-width: 720px; }
+.portfolio-inner .eyebrow,.journal-grid .article-meta { font: 600 11px/1.6 Arial,sans-serif; letter-spacing: 2px; color: #526b56; }
+.about-page main > section:not(.page-intro) { max-width: 800px; margin: 0 auto 48px; }
+.about-page h2 { font-size: 30px; line-height: 1.25; }
+.about-page .about-status { padding: 30px; }
+.about-page .status-grid > div { border: 1px solid #d4dfd1; padding: 20px; }
+.journal-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.journal-grid .reflection-card { display: flex; flex-direction: column; margin: 0; padding: 30px; border-radius: 10px; background: #f0f3ed; transition: transform .2s,box-shadow .2s; }
+.journal-grid .reflection-card:nth-child(3n+2) { background: #eee8db; }
+.journal-grid .reflection-card:nth-child(3n) { background: #e1e8dc; }
+.journal-grid h3 { font-size: 27px; line-height: 1.25; margin: 16px 0; }
+.journal-grid .reflection-card a { margin-top: auto; padding-top: 20px; font-weight: bold; }
+.journal-grid > .article-meta { grid-column: 1 / -1; }
+.journal-grid .reflection-card:hover { transform: translateY(-3px); }
+@media(max-width:700px) {
+ body:not(.portfolio-home) > header.site-header { flex-direction: column; padding: 20px 16px; }
+ .site-header nav { gap: 15px; }
+ .portfolio-inner main { padding: 0 16px; }
+ .journal-grid { grid-template-columns: 1fr; }
+ .journal-grid .reflection-card { padding: 22px; }
+}
+@media(prefers-reduced-motion:reduce) { .journal-grid .reflection-card { transition: none; } .journal-grid .reflection-card:hover { transform: none; } }
