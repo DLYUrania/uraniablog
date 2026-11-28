@@ -22,9 +22,7 @@
     <nav>
       <a href="index.html">Home</a>
       <a href="about.html">About Me</a>
-      <a href="reflections.html" class="active">
-        Weekly Reflections
-      </a>
+      <a href="reflections.html" class="active">Weekly Reflections</a>
     </nav>
   </header>
 
@@ -33,10 +31,7 @@
 
     <article>
 
-      <h2>
-        Week 3 — Beneath the Webpage:
-        From HTML to Web Scraping
-      </h2>
+      <h2>Week 3 — Behind the Data: From Building Websites to Reading Them</h2>
 
       <p class="article-meta">
         Digital Practice | Weekly Reflection
@@ -44,270 +39,174 @@
 
       <div class="article-content">
 
-        <h3>Looking at Websites Differently</h3>
+        <h3>Seeing the Internet Differently</h3>
 
         <p>
-          After spending the previous week learning
-          how to build a website using HTML and CSS,
-          this workshop introduced me to a rather
-          different way of interacting with webpages:
-          web scraping.
+          After creating my own portfolio website last week, I began to pay more attention to the technical structures behind the websites I use every day. Before this experience, I mainly understood websites through their visible interfaces. I rarely considered how their content was organised in code or how browsers interpreted that code.
         </p>
 
         <p>
-          Instead of creating and organising content,
-          I was now trying to extract information
-          from a website that someone else had built.
+          Publishing my website through GitHub Pages also helped me understand the distinction between creating a webpage on my own computer and making it available to other people through the Internet. A website is not simply a collection of files, but also depends on technical infrastructure that allows those files to be accessed remotely.
         </p>
 
         <p>
-          We experimented with the Web Scraper
-          browser extension, using BBC iPlayer
-          as an example. The aim was to identify
-          individual programmes and extract
-          their titles into a structured dataset.
+          This week's workshop on web scraping took that experience a step further. Instead of using code to construct a webpage, I was learning how to examine an existing webpage and extract information from it.
+        </p>
+
+        <figure style="margin: 24px 0;">
+          <img src="images/week3-inspect.png"
+               alt="BBC iPlayer interface alongside its underlying HTML structure in Chrome Developer Tools"
+               style="display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px;"
+               loading="lazy">
+          <figcaption style="font-size: 0.9rem; text-align: center; margin-top: 10px; color: #666;">
+            Figure 1. Inspecting the HTML structure of BBC iPlayer. Source: Digital Practice, Week 3 Workshop handout, p. 2.
+          </figcaption>
+        </figure>
+
+        <h3>My First Experience with Web Scraping</h3>
+
+        <p>
+          During the workshop, I used the Webscraper.io Chrome extension to explore the <a href="https://www.bbc.co.uk/iplayer" target="_blank" rel="noopener noreferrer">BBC iPlayer</a> website. My aim was to extract programme titles from its homepage, particularly from the New &amp; Trending section.
         </p>
 
         <p>
-          At first, this sounded relatively simple.
-          The programme titles were already
-          visible on the webpage, after all.
-          Surely collecting them would not
-          be particularly difficult?
+          I created a sitemap named <code>bbc_iplayer</code> and began experimenting with selectors to identify the content I wanted to collect.
         </p>
 
         <p>
-          As it turned out, I was being
-          a little optimistic.
+          Initially, I assumed that selecting individual programmes would be relatively straightforward. However, the tool sometimes identified a larger section of the webpage rather than the individual programme elements I intended to collect.
         </p>
 
-        <h3>When a Single Letter Matters</h3>
+        <figure style="margin: 24px 0;">
+          <img src="images/week3-selector-error.png"
+               alt="Web Scraper highlighting the entire New and Trending section as a single selected element"
+               style="display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px;"
+               loading="lazy">
+          <figcaption style="font-size: 0.9rem; text-align: center; margin-top: 10px; color: #666;">
+            Figure 2. An initial selector identifying the entire New &amp; Trending section rather than individual programmes.
+          </figcaption>
+        </figure>
 
         <p>
-          One of the first challenges was
-          understanding how CSS selectors
-          could be used to identify specific
-          elements within a webpage.
-        </p>
-
-        <p>
-          Using Chrome's Developer Tools,
-          I could inspect the HTML structure
-          behind BBC iPlayer's programme cards.
-          However, identifying the correct
-          elements was not as straightforward
-          as I had expected.
+          Although I could clearly recognise the individual programmes on the screen, the scraping tool did not necessarily interpret the webpage in the same way. It identified elements according to their underlying HTML structure rather than their meaning to a human visitor.
         </p>
 
         <p>
-          For example, I initially struggled
-          with a selector intended to identify
-          multiple programme cards.
-          The difference between
-          <code>carousel</code> and
-          <code>carrousel</code> turned out
-          to be surprisingly important.
+          I therefore examined the HTML structure more closely and experimented with different selectors. One particularly useful class name was <code>carrousel__item</code>, which identified individual items within the programme carousel.
         </p>
 
         <p>
-          One spelling returned no matching
-          elements, while the other successfully
-          identified the programme cards.
+          I used the following CSS selector to target these elements:
+        </p>
+
+        <pre style="background: #f0f3ef; padding: 16px; border-radius: 6px; overflow-x: auto;"><code>[class*="carrousel__item"]</code></pre>
+
+        <figure style="margin: 24px 0;">
+          <img src="images/week3-selector.png"
+               alt="Web Scraper sitemap showing the programme selector and record wrapper selector"
+               style="display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px;"
+               loading="lazy">
+          <figcaption style="font-size: 0.9rem; text-align: center; margin-top: 10px; color: #666;">
+            Figure 3. Refining the scraping configuration using HTML class names.
+          </figcaption>
+        </figure>
+
+        <p>
+          This process required more trial and error than I had expected. Even a small difference in the spelling of a class name could affect whether the tool recognised the intended elements.
         </p>
 
         <p>
-          Apparently, in web scraping,
-          a single letter can make the difference
-          between collecting data and collecting
-          absolutely nothing.
+          Apparently, computers are considerably less forgiving of spelling mistakes than human readers.
+        </p>
+
+        <h3>Collecting Data Is Not the Same as Collecting Useful Data</h3>
+
+        <p>
+          Identifying the correct webpage elements was only the first challenge. I also needed to ensure that the information extracted from those elements was organised in a useful way.
         </p>
 
         <p>
-          I also encountered another problem
-          when my data preview displayed
-          duplicate programme titles and
-          several unnecessary columns labelled
-          <code>data</code>,
-          <code>data2</code>, and so on.
+          During the process, some of my data previews contained duplicated information, unnecessary columns and empty fields. Although programme titles had been successfully identified, the resulting table was not yet suitable for further analysis.
+        </p>
+
+        <figure style="margin: 24px 0;">
+          <img src="images/week3-data-error.png"
+               alt="An initial data preview containing programme titles alongside numerous unnecessary and empty data columns"
+               style="display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px;"
+               loading="lazy">
+          <figcaption style="font-size: 0.9rem; text-align: center; margin-top: 10px; color: #666;">
+            Figure 4. An intermediate data preview containing unnecessary fields and empty columns.
+          </figcaption>
+        </figure>
+
+        <p>
+          After further adjustments, I obtained a cleaner data preview containing a single column of programme titles, including <em>World Track Cycling Championships Day 3</em>, <em>The Celebrity Traitors</em> and <em>The Celebrity Traitors: Uncloaked</em>.
+        </p>
+
+        <figure style="margin: 24px 0;">
+          <img src="images/week3-data.png"
+               alt="A refined data preview displaying three BBC iPlayer programme titles in a single column"
+               style="display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px;"
+               loading="lazy">
+          <figcaption style="font-size: 0.9rem; text-align: center; margin-top: 10px; color: #666;">
+            Figure 5. A refined data preview displaying programme titles in a single column.
+          </figcaption>
+        </figure>
+
+        <p>
+          This experience made me realise that automated data collection does not automatically produce useful or reliable research data. Researchers still need to examine the results, identify errors and make decisions about which information should be retained.
         </p>
 
         <p>
-          After checking the selectors and
-          their parent-child relationships,
-          I realised that I had created
-          additional selectors that were
-          not needed for the task.
+          The quality of the data therefore depends not only on the information available on the website, but also on how the researcher configures and evaluates the scraping process.
+        </p>
+
+        <h3>What Gets Lost When Websites Become Data?</h3>
+
+        <p>
+          The workshop also encouraged me to consider the limitations of web scraping as a digital research method.
         </p>
 
         <p>
-          Once I removed the unnecessary
-          selectors, the preview finally
-          displayed a single column containing
-          programme titles.
+          For example, collecting programme titles from BBC iPlayer could help researchers investigate which types of programmes are promoted on the homepage. By repeating the process over time, researchers could potentially identify patterns in the visibility of different programme genres.
         </p>
 
         <p>
-          A surprisingly satisfying result,
-          considering how much time I had spent
-          trying to produce something
-          that looked so simple.
-        </p>
-
-        <h3>The Structure Behind the Content</h3>
-
-        <p>
-          This experience helped me understand
-          the relationship between HTML
-          and web scraping more clearly.
+          However, programme titles alone cannot explain why particular programmes are promoted, how audiences respond to them, or how their visual presentation influences viewing choices.
         </p>
 
         <p>
-          When browsing BBC iPlayer,
-          I see programme images, titles,
-          and neatly arranged categories.
-          However, these visual elements
-          are supported by a much more
-          complicated HTML structure.
+          When I transformed the BBC iPlayer interface into a table of programme titles, much of the original visual and cultural context disappeared. The images, colours, layout and relationships between different programmes were no longer represented in the data preview.
         </p>
 
         <p>
-          Web scraping requires me to look
-          beyond the visual interface and
-          understand how information is
-          organised within that structure.
+          This made me realise that web scraping is not simply a neutral process of collecting information. The selection of particular elements determines what becomes part of the research data and what remains outside it.
         </p>
 
         <p>
-          I also began to understand why
-          parent selectors matter.
-          By identifying each programme card
-          first, I could then extract
-          the title associated with
-          that particular programme.
+          Web scraping can make large amounts of information easier to collect and analyse, but human interpretation remains necessary.
+        </p>
+
+        <h3>Rethinking the Internet</h3>
+
+        <p>
+          Together, the last two workshops have challenged my previous understanding of the Internet. I am beginning to see websites not simply as spaces for accessing information, but as systems constructed through code, technical standards, infrastructure and human decisions.
         </p>
 
         <p>
-          In this sense, web scraping is
-          not simply about copying information.
-          It involves recognising patterns
-          and relationships within
-          the underlying webpage.
+          Creating my portfolio taught me how digital content is organised and published. Web scraping taught me how that content can be identified, extracted and transformed into data.
         </p>
 
         <p>
-          This was an interesting continuation
-          of my experience in Week 2.
-          Previously, I had been learning
-          how to construct a webpage.
-          Now, I was learning how to
-          take one apart.
-        </p>
-
-        <h3>Beyond the Technical Exercise</h3>
-
-        <p>
-          As someone with a background
-          in journalism and content operations,
-          I can see how web scraping could
-          be useful for collecting and
-          organising information.
+          Both experiences revealed technical processes that had previously been almost invisible to me as an ordinary Internet user.
         </p>
 
         <p>
-          Rather than manually copying
-          individual pieces of information,
-          scraping tools can help transform
-          webpage content into datasets
-          that are easier to examine
-          and compare.
+          More importantly, I have begun to understand that digital research methods do not simply reveal information that already exists. They also influence what researchers are able to observe, collect and interpret.
         </p>
 
         <p>
-          However, this workshop also made
-          me aware of the limitations
-          of automated data collection.
-        </p>
-
-        <p>
-          A scraper depends on the structure
-          of the website it is examining.
-          If that structure changes,
-          a previously successful selector
-          may stop working.
-        </p>
-
-        <p>
-          Furthermore, successfully extracting
-          information does not automatically
-          mean that the resulting dataset
-          is complete, accurate, or
-          appropriate to use.
-        </p>
-
-        <p>
-          There are also ethical questions
-          worth considering, particularly
-          when scraping information about
-          individuals or collecting data
-          from platforms with restrictions
-          on automated access.
-        </p>
-
-        <p>
-          The technical ability to collect
-          information is not necessarily
-          the same as having permission
-          to use it in any way we choose.
-        </p>
-
-        <h3>Final Thoughts</h3>
-
-        <p>
-          Before this workshop, I mainly
-          understood websites as spaces
-          where information is presented
-          and consumed.
-        </p>
-
-        <p>
-          Learning about web scraping
-          encouraged me to see them
-          as structured sources of data
-          as well.
-        </p>
-
-        <p>
-          Although I only experimented
-          with extracting programme titles
-          from BBC iPlayer, the process
-          helped me connect my previous
-          experience with HTML to
-          a new digital research method.
-        </p>
-
-        <p>
-          More importantly, I realised
-          that understanding digital tools
-          involves more than knowing
-          which buttons to click.
-          It also requires understanding
-          how those tools interpret,
-          organise, and sometimes
-          misinterpret information.
-        </p>
-
-        <p>
-          I am still very much a beginner
-          when it comes to web scraping.
-          But at least I now know why
-          an extra letter, an incorrect
-          selector, or an unexpected
-          data column can cause
-          so much trouble.
-        </p>
-
-        <p>
-          Small victories, I suppose.
+          I may still be a beginner in web scraping, but I will probably never look at the Inspect button in quite the same way again.
         </p>
 
       </div>
